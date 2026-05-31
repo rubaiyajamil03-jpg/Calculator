@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: rgb(78, 78, 78);
+      }
+
+      .calculator {
+        background-color: silver;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      #display {
+        width: 280px;
+        height: 50px;
+        font-size: 24px;
+        text-align: right;
+        margin-bottom: 10px;
+        margin-top: 20px;
+        border: 3px solid whitesmoke;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 60px);
+        gap: 15px;
+        /* width: 33px; */
+        /* margin-left: 15px; */
+      }
+
+      button {
+        height: 60px;
+        width: 60px;
+        font-size: 20px;
+        cursor: pointer;
+        border-radius: 8px;
+        border: none;
+        background: #f2f2f2;
+        box-shadow: 0 4px #b3b3b3;
+        /* transition: all 0.1s ease; */
+      }
+      button:hover{
+        background: #ddd;
+      }
+      .op {
+        background: #333;
+        color: white;
+        box-shadow: 0 4px #111;
+      }
+      .op:hover {
+        background: #444;
+      }
+      .clear {
+        background: red;
+        color: white;
+        box-shadow: 0 4px darkred;
+      }
+      .clear:hover {
+        background: #e60000;
+      }
+      .calculator {
+        background: #d9d9d9;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly />
+
+      <div class="buttons">
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="op" style="background-color: black; color: white;">←</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="op" style="background-color: black; color: white;">&divide;</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button class="op" style="background-color: black; color: white;">&times;</button>
+
+        <button class="clear" style="background-color: red; color: white;">C</button>
+        <button>0</button>
+        <button class="op" style="background-color: black; color: white;">-</button>
+        <button class="op" style="background-color: black; color: white;">+</button>
+
+        <button>.</button>
+        <button class="op" style="background-color: black; color: white;">%</button>
+        <button class="op" style="background-color: black; color: white;">=</button>
+      </div>
+    </div>
+
+    <script>
+      const display = document.getElementById("display");
+      const buttons = document.querySelectorAll("button");
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          let value = button.innerText;
+
+          if (value === "C") {
+            display.value = " ";
+          }
+          
+          else if (value === "←") {
+            display.value = display.value.slice(0, -1);
+          } 
+
+          else if (value === "%") {
+            display.value += "/100";
+          } 
+          
+          else if (value === "=") {
+            try {
+              display.value = eval(display.value);
+            } catch {
+              display.value = "Error";
+            }
+          }
+
+          else if (value === "×") {
+            display.value += "*";
+          } 
+
+          else if (value === "÷") {
+            display.value += "/";
+          }
+
+          else {
+            display.value += value;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
